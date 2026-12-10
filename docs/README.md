@@ -2,7 +2,7 @@ ode-ts-client / [Exports](modules.md)
 
 # ode-ts-client
 
-Open Digital Education (ODE) client frameworks definition and implementation.
+Edifice client frameworks definition and implementation.
 
 /!\ THIS IS WORK IN PROGRESS, AND STILL UNDER HEAVY DEVELOPMENT.
 PLEASE DO NOT USE UNTIL IT REACHES 1.0.
