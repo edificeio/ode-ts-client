@@ -7,18 +7,18 @@
 
 ***
 
-This client-side library exposes frameworks for interacting with [entcore-based servers APIs](https://github.com/opendigitaleducation/entcore).
-It is written in typescript, with minimal dependencies (rxjs and axios at the moment).
+This client-side library exposes frameworks for interacting with [entcore-based servers APIs](https://github.com/edificeio/entcore).
+It is written in typescript, with minimal dependencies (axios, rxjs and core-js).
 
 As rule of thumb, **ode-ts-client never uses any browser-related technology** (no HTMLElement, Document, navigator...). 
 It focus exclusively on data exchange with the servers.
 
-* [IConfigurationFramework](docs/interfaces/iconfigurationframework.md) is composed of 3 layers
+* [IConfigurationFramework](docs/interfaces/IConfigurationFramework.md) is composed of 3 layers
   * Platform (apps, theme, analytics, i18n...)
   * School
   * User (preferences)
 
-* [ISession](docs/interfaces/isession.md) of the connected user
+* [ISession](docs/interfaces/ISession.md) of the connected user
   * user
   * description
   * currentLanguage
@@ -28,7 +28,7 @@ It focus exclusively on data exchange with the servers.
   * hasWorkflow
   * hasRight
 
-* [INotifyFramework](docs/interfaces/inotifyframework.md) for async messages
+* [INotifyFramework](docs/interfaces/INotifyFramework.md) for async messages
   * onLangReady
   * onSessionReady
   * onSkinReady
@@ -36,14 +36,14 @@ It focus exclusively on data exchange with the servers.
   * promisify (generic for creating/resolving/rejecting a Promise)
   * events (a publish/subscribe event broker)
 
-* [ITransportFramework](docs/interfaces/itransportframework.md) wraps the HTTP protocol
+* [ITransportFramework](docs/interfaces/ITransportFramework.md) wraps the HTTP protocol
 
-* [IExplorerFramework](docs/interfaces/iexplorerframework.md) to look for resources
+* [IExplorerFramework](docs/interfaces/IExplorerFramework.md) to look for resources
 
-* [IWidgetFramework](docs/interfaces/iwidgetframework.md) dedicated to widgets conf/prefs
+* [IWidgetFramework](docs/interfaces/IWidgetFramework.md) dedicated to widgets conf/prefs
 
 * and specific app frameworks for modeling their data
-  * [ITimelineApp](docs/interfaces/itimelineapp.md)
+  * [ITimelineApp](docs/interfaces/ITimelineApp.md)
   * ...
 
 ## Documentation
@@ -63,8 +63,10 @@ git clone ode-ts-client
 ```
 or
 ```
-./build.sh -s=your_local_springboard watch
+./build.sh --springboard=your_local_springboard watch
 ```
+
+Note : the `watch` npm script still calls `rollup -c --watch`, but the repository has no rollup configuration anymore (the build uses Vite, `scripts/build.mjs`), and `build.sh` reads a `gradle.properties` file that is not versioned. Both must be fixed before `watch` can work.
 
 ## Usage of the IExplorerFramework
 
@@ -103,14 +105,13 @@ if( subscription ) {
 ## Additional developers notes
 
 4 additional libs are installed by the ```./build.sh init``` command.
-* [Webpack 5](https://webpack.js.org/concepts/) and associated tools to generate JS bundles.
+* [Vite](https://vitejs.dev/) to generate JS bundles (`scripts/build.mjs`).
 * [jasmine](https://jasmine.github.io/api/3.6/) for unit-testing.
 * [Typedoc](https://typedoc.org/guides/doccomments/) to generate the markdown documentation, in **/docs**, from the Typescript comments in source code.
-* [husky](https://github.com/typicode/husky) to install a local [git pre-commit hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks#_client_side_hooks), in order to run the unit-tests and update /docs before every commit.
-  => **/docs will always be up-to-date on the git server**.
+* [husky](https://github.com/typicode/husky) is installed by the `prepare` script, but the repository defines no hook (no `.husky/` folder) : tests and `/docs` are **not** run or regenerated automatically before commits.
 
 The ```./build.sh build``` command will populate the **/dist** directory
-* **/dist/ts** contains the JS code and associated _.d.ts_ and _.js.map_ files, later packaged in NPM (done by our CI).
-* **/dist/bundle** contains the production-ready code/map.
+* **/dist/ode-ts-client.js** : UMD bundle
+* **/dist/ode-ts-client.mjs** and **/dist/ode-ts-client.esm.js** : ES modules
 
 So, **you'll just have to write nice documented code, and unit tests** where needed !
